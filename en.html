@@ -1,28 +1,138 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Langning Li</title><meta name="description" content="Langning Li, Computer Science and Mathematics undergraduate at the University of Rochester. Language model research, AI applications, and agent engineering.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
-<link rel="alternate" hreflang="zh-CN" href="zh.html"><link rel="alternate" hreflang="en" href="en.html"></head><body><main class="page">
-<nav aria-label="Language" class="language-switch"><a href="zh.html" lang="zh-CN">中文</a> / <span aria-current="page">English</span></nav>
-<header class="intro"><div class="intro-text"><h1>Langning Li</h1>
-<p>I am an undergraduate pursuing a B.S. in Computer Science and a B.A. in Mathematics at the University of Rochester, expecting to graduate in May 2028. I study the low-rank structure of language model outputs with Xiangxiang Xu. Previously, I worked on model computation graph datasets at the Chinese Academy of Sciences and built an AI interactive picture book production platform and automated agent workflows at Auto Growth.</p>
-<p>I am seeking internships in LLM applications, agent engineering, and related research. Available for Summer 2027 internships, full-time on site, five days a week.</p>
-<p><a href="tel:+15852301314">+1 (585) 230-1314</a></p>
-<p class="links"><a href="mailto:lli81@u.rochester.edu">lli81@u.rochester.edu</a><span class="sep">/</span><a href="assets/resume_en.pdf">English CV</a><span class="sep">/</span><a href="assets/resume_zh.pdf" lang="zh-CN">中文简历</a><span class="sep">/</span><a href="https://github.com/ton198">GitHub</a></p>
-</div><img class="photo" src="assets/photo.jpg" width="480" height="480" alt="Portrait of Langning Li"></header>
-<section><h2>Research and Internship Experience</h2><article class="entry"><h3>LM-SVD: Analyzing the Low-Rank Structure of Language Model Outputs with NeuralSVD</h3><p class="meta">University of Rochester · Research Assistant · Sep 2026 – Present · Advisor: Xiangxiang Xu</p><p class="meta">Repository: <a href="https://github.com/ton198/lm-svd">github.com/ton198/lm-svd</a></p><p>An ICLR 2026 paper showed that a language model's logits across contexts are highly correlated and can be approximated by a few directions, verified via SVD of the logits matrix. This project uses NeuralSVD (ICML 2024), which learns a matrix's leading singular directions with neural networks, to study this structure at scales classical SVD cannot handle.</p><ul><li>Applied NeuralSVD to full-vocabulary logits matrices, training on sampled contexts to approximate the model's output distribution; designed and trained a long-text embedding model to represent the singular functions so they generalize across contexts.</li><li>Building on NeuralSVD, improved the original paper's SVD-based approximation of the output distribution (LinGen): the new approach skips solving for the original distribution with a small model, so generation no longer needs conventional LLM inference, greatly cutting LinGen's time and cost while lowering KL divergence by 36.8%.</li></ul><figure>
-        <a href="assets/lm-svd-spectrum.png"><img src="assets/lm-svd-spectrum.png" width="1800" height="675" loading="lazy" alt="Singular value spectrum (log-log scale) and cumulative energy of the logits matrix"></a>
-        <figcaption>Singular value spectrum of a centered GPT-2 small logits matrix on WikiText-103 (512 × 25,600; rows are contexts and columns combine continuation text and candidate tokens; the first principal component has been removed). Singular values follow an approximate power law; the top 100 directions capture about 84% of the energy.</figcaption>
-      </figure></article><article class="entry"><h3>Younger: Crawling and Cleaning Model Computation Graph Data</h3><p class="meta">Chinese Academy of Sciences · Research Assistant · May – Sep 2026 · Advisor: Zhengxin Yang</p><p class="meta">Repository: <a href="https://github.com/Yangs-AI/Younger-Logics-IR">github.com/Yangs-AI/Younger-Logics-IR</a></p><p>For models trained by gradient descent, architecture largely determines performance; analyzing a model's computation graph can partly predict its performance and guide architecture optimization for different tasks. The project crawls as many computation graphs as possible from Hugging Face to build a dataset for training GNNs that analyze and optimize them.</p><ul><li>Developed computation graph extractors for models of different formats and versions, unifying them into the ONNX intermediate representation and storing the extracted graphs as DAGs for model training.</li><li>Built an LLM-based extractor that, with a constrained output format, pulls tasks, datasets, and evaluation metrics from non-standardized Hugging Face model READMEs to build an evaluation dataset.</li></ul></article><article class="entry"><h3>AI Interactive Picture Book Production Platform and Agent Automation Workflows</h3><p class="meta">Auto Growth · Software Engineering Intern · May – Sep 2026</p><p>The company supplies AI interactive picture books in bulk to Epic!, a U.S. digital reading platform for children. Each book includes pages, audio and video, character dialogue, and embedded mini-games; manual assembly, page-by-page preview, and asset checks made the process slow and error-prone. We set out to build an editing and production platform and automate every step from proposal to delivery with Agent workflows, enabling production at scale.</p><ul><li>Developed the team's internal interactive book editor and reader (Vue 3 + Node.js). Built a framework for interactive controls with development and debugging tools that simulate the reader runtime, load controls outside the editor, tune parameters in real time, and test interactions with external hooks. This greatly sped up interactive content development; nearly 500 standalone games have been completed.</li><li>Packaged repetitive work such as book assembly, game porting, and asset checks into Agent Skills and workflows that automate the full pipeline from a proposal: asset generation and checking, book assembly, game generation and adaptation, and content review. This cut the production cycle per book by 90% and substantially reduced costs.</li><li>Built a compatibility layer that adapts and delivers each book to Epic! automatically; delivered about 500 interactive picture books in the first batch.</li></ul><figure>
-        <a href="assets/editor.webp"><img src="assets/editor.webp" width="2559" height="1467" loading="lazy" alt="Interactive picture book editor"></a>
-        <figcaption>Book editor: page list on the left, canvas in the center, and settings for backgrounds, music, and page-turn conditions on the right.</figcaption>
-      </figure><div class="figure-row"><figure>
-          <a href="assets/game-dev-platform.webp"><img src="assets/game-dev-platform.webp" width="2559" height="1462" loading="lazy" alt="Interactive component development platform"></a>
-          <figcaption>Component development platform: load components independently of the editor, switch between editing and interaction previews, and inspect shared state, book state, and events.</figcaption>
-        </figure><figure>
-          <a href="assets/res-lib.webp"><img src="assets/res-lib.webp" width="2559" height="1458" loading="lazy" alt="Asset library"></a>
-          <figcaption>Asset library: organize book projects in folders and open their workspaces. Colleagues’ names have been redacted.</figcaption>
-        </figure></div><p class="note">This is an internal company system; the source code is not public.</p></article></section>
-<section><h2>Education</h2><div class="row"><strong>University of Rochester</strong><span class="muted">Expected May 2028</span></div><p>B.S. in Computer Science and B.A. in Mathematics (double degree), GPA: 3.9/4.0</p><p class="muted">Coursework: Machine Learning Theory, Deep Learning, Algorithm Design and Optimization, High-Performance Computing, Programming Language Design, Computer Organization.</p></section>
-<section><h2>Technical Skills</h2><dl class="skills"><dt>Programming</dt><dd>Python, TypeScript/JavaScript, Java, C, SQL</dd><dt>Machine learning</dt><dd>SFT, LoRA, SVD, PyTorch, Hugging Face Transformers, NumPy, Slurm GPU clusters</dd><dt>Engineering</dt><dd>Vue 3, Node.js, Docker, Playwright, Nginx, Git, Linux; Agent Skills (Claude Code / Codex / Oh My Pi)</dd></dl></section>
-<section><h2>Campus Activities and Honors</h2><ul class="plain"><li><div class="row"><strong>Tutor, Computer Science Undergrads (CSUG)</strong><span class="muted">Jan 2026 – Present</span></div>Organize CS outreach for the club and tutor CS undergraduates in their courses.</li><li><div class="row"><strong>CS Workshop Leader</strong><span class="muted">Jan 2025 – Present</span></div>Lead weekly 75-minute CS workshops: problem walkthroughs, Q&amp;A, and exam review.</li><li><div class="row"><strong>HiMCM Finalist</strong><span class="muted">Dec 2022</span></div>Second prize; used an LSTM to forecast bee populations across U.S. states.</li></ul></section><footer>Last updated: October 2026</footer></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Langning Li</title>
+  <meta name="description" content="Langning Li, computer science and mathematics at the University of Rochester. Projects in interactive reading, language models, autonomous driving and context compression.">
+  <link rel="alternate" hreflang="zh-CN" href="zh.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page" id="top">
+  <nav aria-label="Language" class="language-switch"><a href="zh.html" lang="zh-CN" hreflang="zh-CN">中文</a> / <span aria-current="page">English</span></nav>
+  <header class="intro">
+    <div class="intro-text">
+      <h1>Langning Li <span class="name-en" lang="zh-CN">李朗凝</span></h1>
+      <p>I study computer science and mathematics at the University of Rochester and expect to graduate in May 2028. I build AI tools for people who create educational content and study how language models use context.</p>
+      <p>At Auto Growth, I work on interactive books and an English learning app. My research at Rochester focuses on language models. At Tsinghua, I work on driving decisions in Lei He’s group.</p>
+      <p>I’m looking for internships in language model applications, AI agents and related research.</p>
+      <div class="links">
+        <a href="mailto:lli81@u.rochester.edu">lli81@u.rochester.edu</a>
+        <a href="assets/resume_en.pdf">English CV</a>
+        <a href="assets/resume_zh.pdf" lang="zh-CN">中文简历</a>
+        <a href="https://github.com/ton198">GitHub</a>
+      </div>
+    </div>
+    <img class="photo" src="assets/photo.jpg" width="480" height="480" alt="Langning Li">
+  </header>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects and research</h2>
+    <nav class="project-index" aria-label="Jump to a project">
+      <a href="#auto-growth">Interactive books</a>
+      <a href="#yyddp">YYDDP</a>
+      <a href="#lm-svd">LM-SVD</a>
+      <a href="#driving">Autonomous driving</a>
+      <a href="#younger">Younger</a>
+      <a href="#context-compressr">Context compression</a>
+    </nav>
+
+    <article class="entry" id="auto-growth">
+      <h3>Helping editors build games inside picture books</h3>
+      <p class="meta">Auto Growth · Software Engineering Intern · May 2026 – Present</p>
+      <p>Our team makes interactive picture books for the children’s reading platform Epic! A character might ask a child to solve a puzzle before the story continues. Editors need to bring the artwork, narration and game together, then play through the page to see how it feels.</p>
+      <p>I built a <strong>visual editor, reader and component framework</strong> with Vue 3 and Node.js. Each game provides a settings panel for the editor and the behavior that runs in the reader. Editors without programming experience can swap artwork, set rules, choose what happens when a child finishes a game and reuse the same game in another book.</p>
+      <p>I also turned book assembly and game integration into reusable AI agent skills. The agent connects pages, media and games, and validation scripts catch missing files and broken links between pages. After an editor previews the book, my export tools package it for Epic! and connect it to the platform’s reading progress features.</p>
+      <div class="gallery">
+        <figure>
+          <a href="assets/editor.webp"><img src="assets/editor.webp" width="2559" height="1467" loading="lazy" alt="Page list, canvas and settings in the book editor"></a>
+          <figcaption>Arrange pages and interactive elements.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/game-dev-platform.webp"><img src="assets/game-dev-platform.webp" width="2559" height="1462" loading="lazy" alt="Standalone game debugger"></a>
+          <figcaption>Test games, dialogue and page turns in isolation.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/res-lib.webp"><img src="assets/res-lib.webp" width="2559" height="1458" loading="lazy" alt="Asset library organized by book project"></a>
+          <figcaption>Manage media for each book.</figcaption>
+        </figure>
+      </div>
+
+      <h3 id="yyddp">Learning goals and rewards in YYDDP</h3>
+      <p class="meta">Auto Growth · Backend development for a children’s English learning app</p>
+      <p>Children complete daily goals by matching sounds to pictures, answering questions and listening to English audio. They earn coins to spend on outfits for their characters. I built backend services in Node.js and PostgreSQL that show how long they’ve practiced, which goals they’ve met and which rewards they can claim.</p>
+      <p>I also built APIs for the operations team to publish outfits, look up purchases, grant or revoke items and refund coins.</p>
+    </article>
+
+    <article class="entry" id="lm-svd">
+      <h3>LM-SVD · How context changes next-word predictions</h3>
+      <p class="meta">University of Rochester · Research Assistant · Sep 2026 – Present · Advised by Xiangxiang Xu</p>
+      <p>What comes after “He walked into the…”? A campus story and a detective novel might suggest very different places. I study whether a few numbers can capture how the preceding text shifts a language model’s predictions.</p>
+      <p>I paired passages with different continuations and recorded GPT-2’s scores for possible next tokens. I analyzed the resulting table using singular value decomposition (SVD), then trained two neural networks with NeuralSVD to learn features for the passages and continuations. Sampling entries for training lets me explore more combinations than I can store in a single table.</p>
+      <p>I proposed and implemented <strong>a new way to estimate LinGen weights</strong>. The original method asks GPT-2 to score many continuations of a new passage. My method encodes the passage once, then finds a weighted combination of reference vectors that matches its vector. During generation, GPT-2 still scores the reference passages and the method combines those scores using the fitted weights.</p>
+      <p>Even a close match between vectors could hide large differences in next-token probabilities. To measure that gap, I compared both methods against GPT-2 on identical continuations. <a href="https://github.com/ton198/lm-svd">Explore the LM-SVD code</a></p>
+      <figure>
+        <a href="assets/lm-svd-spectrum.png"><img src="assets/lm-svd-spectrum.png" width="1800" height="675" loading="lazy" alt="Singular values and cumulative energy for the GPT-2 score matrix"></a>
+        <figcaption>GPT-2 scores on a sample from WikiText-103. After removing the leading component, the next 100 directions capture about 84% of the remaining matrix energy.</figcaption>
+      </figure>
+    </article>
+
+    <article class="entry" id="driving">
+      <h3>Autonomous driving · Spreading reasoning across control cycles</h3>
+      <p class="meta">Tsinghua University · Research Intern in Lei He’s group · Nov 2026 – Present</p>
+      <p>At a blind intersection, a car may catch just a glimpse of crossing traffic. It still has to decide whether to slow down. We’re studying how a vision-language-action model can <strong>keep reasoning about the same situation while issuing control commands at regular intervals</strong>.</p>
+      <p>I added a control head and an action encoder to Qwen3-VL. At each frame the model generates 10 tokens of reasoning, then predicts steering, throttle, braking and a reverse gear request. With the next image, speed and past actions, it can revisit where the other car might be.</p>
+      <p>I built the pipeline for labeling, joint fine-tuning and offline evaluation using 25,585 frames from 100 simulated Bench2Drive clips. In replay tests I keep the scene and past actions fixed, then compare control errors with reference plans and model-generated plans. Real-time control is the research goal. Replay alone cannot establish real-world latency or driving safety.</p>
+    </article>
+
+    <article class="entry" id="younger">
+      <h3>Younger · Preparing model data for architecture research</h3>
+      <p class="meta">Chinese Academy of Sciences · Research Assistant · May – Sep 2026 · Advised by Zhengxin Yang</p>
+      <p>The Younger team represents neural networks as computation graphs so researchers can compare their operations, connections and performance across tasks. I worked on collecting model metadata from Hugging Face, converting models and preserving evaluation results.</p>
+      <p>A single stalled request could hold up an entire batch. I added timeouts, retries for rate limits and checkpoints so collection could resume after an interruption. For ONNX conversion, I used error messages to select compatible operator versions and skip unnecessary retries when files were missing. I also fixed a bug that dropped some evaluation results.</p>
+      <p class="sources"><a href="https://github.com/Yangs-AI/Younger-Logics-IR">Project repository</a><a href="https://github.com/Yangs-AI/Younger-Logics-IR/pull/8">My contribution</a></p>
+    </article>
+
+    <article class="entry" id="context-compressr">
+      <h3>context-compressr · Passing context to a smaller model in 128 vectors</h3>
+      <p class="meta">Independent research · Context compression and output distribution distillation</p>
+      <p>Can a small model continue a story from a compressed passage and predict what a larger model would write after reading the original? Could that bring it closer to the larger model than reading the full passage itself?</p>
+      <p>I started by optimizing a separate set of vectors for every passage. To avoid repeating that work for each new text, I trained a <strong>shared encoder</strong> that reads a passage once and produces 128 vectors. TinyLlama (1.1B) gets those vectors as context. Llama 2 (7B) reads the original passage and provides next-token predictions for training. For training, I sample continuations from each model, then compare their next-token predictions along the same text. I keep both models frozen and update only the encoder.</p>
+      <p>I tested the same small model with the full text and with the vectors on 200 passages from 100 books in PG-19. The outcome depended on which model wrote the continuation.</p>
+      <ul>
+        <li><strong>When the small model wrote freely,</strong> its next-token predictions with the vectors were closer to the larger model’s, but its continuations were shorter and more repetitive.</li>
+        <li><strong>When both models followed the larger model’s text,</strong> reading the full passage gave the small model a closer match.</li>
+      </ul>
+      <p>The open question is how to preserve more of the possible directions a story could take while compressing the context.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="row"><strong>University of Rochester</strong><span class="muted">Expected May 2028</span></div>
+    <p>B.S. in Computer Science and B.A. in Mathematics · GPA 3.9/4.0</p>
+    <p class="muted">Coursework includes Machine Learning Theory, Deep Learning, Algorithm Design and Optimization, High-Performance Computing and Computer Organization.</p>
+  </section>
+  <section>
+    <h2>Technical skills</h2>
+    <dl class="skills">
+      <dt>AI applications</dt><dd>Agent workflows, reusable agent skills, automated data labeling and quality checks</dd>
+      <dt>Machine learning</dt><dd>PyTorch, Transformers, PEFT, SFT, LoRA, Agentic RL, Output Distribution Distillation, Slurm</dd>
+      <dt>Full-stack</dt><dd>Vue 3, Vite, Node.js, Express, FastAPI, PostgreSQL, Playwright, Docker, Linux</dd>
+      <dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Java, C</dd>
+    </dl>
+  </section>
+  <section>
+    <h2>Teaching and honors</h2>
+    <ul class="plain">
+      <li><strong>University of Rochester</strong> · Tutored computer science undergraduates and led weekly 75-minute programming workshops.</li>
+      <li><strong>2022 HiMCM Finalist</strong> · Worked with three teammates to model changes in U.S. honeybee populations.</li>
+    </ul>
+  </section>
+  <footer class="row"><span>Updated December 2026</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

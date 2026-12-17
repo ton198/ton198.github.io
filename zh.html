@@ -4,142 +4,135 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>李朗凝 Langning Li</title>
-  <meta name="description" content="李朗凝，罗切斯特大学计算机科学与数学双学位本科生。研究语言模型输出的低秩结构，开发过 AI 互动绘本生产平台与 Agent 工作流。">
+  <meta name="description" content="罗切斯特大学计算机科学与数学本科生李朗凝的项目与研究。互动绘本、英语学习应用、语言模型、实时驾驶决策与上下文压缩。">
   <link rel="alternate" hreflang="zh-CN" href="zh.html">
   <link rel="alternate" hreflang="en" href="en.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="page">
-<nav aria-label="语言" class="language-switch"><span aria-current="page">中文</span> / <a href="en.html" lang="en">English</a></nav>
-
+<main class="page" id="top">
+  <nav aria-label="语言" class="language-switch"><span aria-current="page">中文</span> / <a href="en.html" lang="en" hreflang="en">English</a></nav>
   <header class="intro">
     <div class="intro-text">
-      <h1>李朗凝 <span class="name-en">Langning Li</span></h1>
-      <p>
-        我是罗切斯特大学（University of Rochester）计算机科学与数学双学位本科生，预计 2028 年 5 月毕业。目前在 Xiangxiang Xu 老师指导下研究语言模型输出的低秩结构。此前在中国科学院参与模型计算图数据集的爬取与清洗，并在 Auto Growth 开发 AI 互动绘本的编辑与生产平台，用 Agent 工作流实现了从策划案到交付的自动化。
-      </p>
-      <p>
-        正在寻找大模型应用、Agent 工程及相关研究方向的实习。2027 年 1 月起可到岗，每周 5 天线下全职，可实习至 8 月底。
-      </p>
-      <p class="links">
+      <h1>李朗凝 <span class="name-en" lang="en">Langning Li</span></h1>
+      <p>我在罗切斯特大学攻读计算机科学与数学双学位，预计 2028 年 5 月毕业。我喜欢为内容创作者开发 AI 工具，也研究语言模型如何利用上下文做出预测。</p>
+      <p>在 Auto Growth，我为绘本编辑开发小游戏制作工具，也负责英语学习应用的后台功能。我的研究包括罗切斯特大学的语言模型低秩近似和清华大学何雷课题组的自动驾驶决策。</p>
+      <p>正在寻找大模型应用、AI Agent 开发和相关研究方向的实习。</p>
+      <div class="links">
         <a href="mailto:lli81@u.rochester.edu">lli81@u.rochester.edu</a>
-        <span class="sep">/</span>
         <a href="assets/resume_zh.pdf">中文简历</a>
-        <span class="sep">/</span>
-        <a href="assets/resume_en.pdf">English CV</a>
-        <span class="sep">/</span>
+        <a href="assets/resume_en.pdf" lang="en">English CV</a>
         <a href="https://github.com/ton198">GitHub</a>
-      </p>
+      </div>
     </div>
-    <img class="photo" src="assets/photo.jpg" width="480" height="480" alt="李朗凝的照片">
+    <img class="photo" src="assets/photo.jpg" width="480" height="480" alt="李朗凝">
   </header>
 
-  <section>
-    <h2>科研与实习经历</h2>
+  <section aria-labelledby="projects">
+    <h2 id="projects">项目与研究</h2>
+    <nav class="project-index" aria-label="跳转到项目">
+      <a href="#auto-growth">互动绘本</a>
+      <a href="#yyddp">英语对对碰</a>
+      <a href="#lm-svd">LM-SVD</a>
+      <a href="#driving">自动驾驶</a>
+      <a href="#younger">Younger</a>
+      <a href="#context-compressr">上下文压缩</a>
+    </nav>
 
-    <article class="entry">
-      <h3>LM-SVD：用 NeuralSVD 分析语言模型输出的低秩结构</h3>
-      <p class="meta">罗切斯特大学 · 研究助理 · 2026 年 9 月至今 · 导师：Xiangxiang Xu</p>
-      <p class="meta">开源仓库：<a href="https://github.com/ton198/lm-svd">https://github.com/ton198/lm-svd</a></p>
-      <p>
-        ICLR 2026 的一篇论文发现，语言模型在不同上下文下输出的 logits 高度相关，可以用少数几个方向近似，并通过对 logits 矩阵做 SVD 验证了这一点。本项目引入 ICML 2024 提出的 NeuralSVD（用神经网络学习矩阵的主要奇异方向），在传统 SVD 无法处理的规模上研究这一结构。
-      </p>
-      <ul>
-        <li>将 NeuralSVD 用于完整词表规模的 logits 矩阵，通过抽样训练 SVD 来近似原模型的输出分布；设计并训练长文本 embedding 模型来表示奇异函数，使其能够泛化到不同的上下文。</li>
-        <li>基于 NeuralSVD 改进原论文用 SVD 近似模型输出分布的方法（LinGen）：省去用小模型求解原分布的步骤，生成过程不再需要传统 LLM 推理，大幅降低了 LinGen 的时间和成本，KL divergence 相比原方法下降 36.8%。</li>
-      </ul>
-      <figure>
-        <a href="assets/lm-svd-spectrum.png"><img src="assets/lm-svd-spectrum.png" width="1800" height="675" loading="lazy" alt="logits 矩阵的奇异值谱（双对数坐标）与累计能量曲线"></a>
-        <figcaption>GPT-2 small 在 WikiText-103 上的中心化 logits 矩阵（512 × 25600，行为上文，列为后续文本与候选 token 的组合，已去除第一个主成分）的奇异值谱。奇异值大致按幂律衰减，前 100 个方向约占 84% 的能量。</figcaption>
-      </figure>
-    </article>
-
-    <article class="entry">
-      <h3>Younger：基于模型计算图的数据爬取和清洗</h3>
-      <p class="meta">中国科学院 · 研究助理 · 2026 年 5 月 — 9 月 · 导师：杨郑鑫</p>
-      <p class="meta">开源仓库：<a href="https://github.com/Yangs-AI/Younger-Logics-IR">https://github.com/Yangs-AI/Younger-Logics-IR</a></p>
-      <p>
-        用梯度下降训练的模型，其性能在很大程度上由架构决定。分析模型的计算图可以部分预测模型的性能指标，并针对不同任务优化架构。项目希望从 Hugging Face 上爬取尽可能多的模型计算图制作数据集，用来训练 GNN 模型，实现对计算图的分析和优化。
-      </p>
-      <ul>
-        <li>针对不同格式、不同版本的模型开发相应的计算图提取程序，统一转换为 ONNX 中间表示，提取计算图并转为 DAG 存储，用于模型训练。</li>
-        <li>开发基于大模型的任务与性能信息抽取程序：通过限定输出格式，从非标准化的 Hugging Face 模型 README 中提取任务、数据集和评测指标，用于构建评测数据集。</li>
-      </ul>
-    </article>
-
-    <article class="entry">
-      <h3>AI 互动绘本生产平台与 Agent 自动化工作流</h3>
-      <p class="meta">Auto Growth（自成长）· 软件工程实习生 · 2026 年 5 月 — 9 月</p>
-      <p>
-        公司为美国儿童数字阅读平台 Epic! 批量供稿 AI 互动绘本。每本书包含页面、音视频、角色对话和嵌入式小游戏，传统流程依赖人工组装、逐页预览和手动检查素材，周期长且容易出错。我们希望搭建一套编辑与生产平台，并用 Agent 工作流把从策划案到交付的各个环节自动化，实现互动绘本的规模化生产。
-      </p>
-      <ul>
-        <li>开发团队内部使用的互动绘本编辑器和阅读器（Vue 3 + Node.js）。搭建互动控件开发框架及配套的开发调试工具：可模拟阅读器运行时环境，让互动控件脱离编辑器单独加载，实时调整参数并测试与外部 hook 的交互。互动内容的开发速度因此大幅提升，目前已完成近 500 个独立游戏。</li>
-        <li>将组装图书、移植游戏、检查素材等重复工作封装为 Agent Skills 和工作流，从策划案开始自动完成素材生成与检查、图书组装、互动游戏生成与适配、内容审核，打通图书生产全流程。单本书的生产周期缩短 90%，各项成本也大幅下降。</li>
-        <li>开发适配 Epic! 的兼容层，实现每本书的自动适配和交付。首批已向 Epic! 成功交付约 500 本互动绘本。</li>
-      </ul>
-      <figure>
-        <a href="assets/editor.webp"><img src="assets/editor.webp" width="2559" height="1467" loading="lazy" alt="互动绘本编辑器界面"></a>
-        <figcaption>图书编辑器：左侧为页面列表，中间是画布，右侧编辑页面背景、背景音乐和翻页门禁等属性。</figcaption>
-      </figure>
-      <div class="figure-row">
+    <article class="entry" id="auto-growth">
+      <h3>让内容编辑也能制作互动绘本里的小游戏</h3>
+      <p class="meta">Auto Growth（自成长） · 软件工程实习生 · 2026 年 5 月至今</p>
+      <p>团队为儿童阅读平台 Epic! 制作互动绘本。比如，故事里的角色可以请孩子完成一个拼图，拼好后再继续对话、翻到下一页。编辑需要把画面、配音和游戏串起来，还要能随时试玩、修改。</p>
+      <p>我用 Vue 3 和 Node.js 开发了<strong>绘本编辑器、阅读器和控件开发框架</strong>。框架把游戏做成可复用的控件，向编辑器提供设置面板，向阅读器提供交互逻辑。没有编程背景的编辑也能替换素材、设置游戏规则和通关后触发的事件，在新书里复用已有玩法。</p>
+      <p>我还把组装页面和移植游戏的步骤写成 AI Agent 可以执行的技能。Agent 根据图书配置连接素材和游戏，校验脚本检查缺失文件和无效的页面引用。编辑预览确认后，可以用我开发的导出工具把书打包成 Epic! 支持的格式。阅读器还会保存进度，方便孩子下次接着读。</p>
+      <div class="gallery">
         <figure>
-          <a href="assets/game-dev-platform.webp"><img src="assets/game-dev-platform.webp" width="2559" height="1462" loading="lazy" alt="互动控件开发平台界面"></a>
-          <figcaption>互动控件开发平台：控件脱离编辑器单独加载，可切换编辑预览和互动预览，下方面板查看共享状态、书状态和事件。</figcaption>
+          <a href="assets/editor.webp"><img src="assets/editor.webp" width="2559" height="1467" loading="lazy" alt="绘本编辑器的页面列表、画布与属性面板"></a>
+          <figcaption>在编辑器里编排页面和互动内容。</figcaption>
         </figure>
         <figure>
-          <a href="assets/res-lib.webp"><img src="assets/res-lib.webp" width="2559" height="1458" loading="lazy" alt="素材库界面"></a>
-          <figcaption>素材库：按文件夹管理图书项目，选中后进入对应的工作区（同事姓名已打码）。</figcaption>
+          <a href="assets/game-dev-platform.webp"><img src="assets/game-dev-platform.webp" width="2559" height="1462" loading="lazy" alt="独立的互动控件调试工具"></a>
+          <figcaption>单独试玩小游戏，检查对话和翻页事件。</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/res-lib.webp"><img src="assets/res-lib.webp" width="2559" height="1458" loading="lazy" alt="按图书项目整理的素材库"></a>
+          <figcaption>按项目管理图书素材。</figcaption>
         </figure>
       </div>
-      <p class="note">以上为公司内部系统，源码未公开。</p>
+
+      <h3 id="yyddp">英语对对碰的学习任务与奖励系统</h3>
+      <p class="meta">Auto Growth（自成长） · 儿童英语学习应用后台</p>
+      <p>孩子可以通过听音配对、答题和收听英语音频完成每天的学习任务，领取金币给自己的角色换装。我负责开发这部分后台，用 Node.js 和 PostgreSQL 汇总学习记录，让孩子能看到今天练习了多久、完成了哪些任务、还有哪些奖励可以领。</p>
+      <p>我也为运营人员开发了装扮管理和订单接口，支持上架新装扮、查询兑换记录、发放或收回装扮，以及退还金币。</p>
+    </article>
+
+    <article class="entry" id="lm-svd">
+      <h3>LM-SVD · 上文如何影响语言模型对下一个词的预测</h3>
+      <p class="meta">罗切斯特大学 · 研究助理 · 2026 年 9 月至今 · 导师 Xiangxiang Xu</p>
+      <p>同样一句“他走进了……”，接在校园故事和侦探小说后面，模型想到的地点可能很不一样。我研究的是，能否用少量数值表示上文带来的差别，再用这些数值近似模型的预测。</p>
+      <p>我把不同上文和候选续写组合起来，记录 GPT-2 对下一个词的打分，得到一张大表。先用奇异值分解（SVD）分析这张表，再用 NeuralSVD 训练两个神经网络，分别学习上文和续写一侧的特征。这样可以从表中抽样训练，研究更大规模的文本组合。</p>
+      <p>在此基础上，我提出并实现了<strong>一种新的 LinGen 权重估计方法</strong>。原方法需要让 GPT-2 为新上文的多种续写打分。新方法只需将新上文编码一次，再用一组参考上文的向量去拟合它，得到各段参考文本的权重。生成时仍需用 GPT-2 计算参考文本的预测，并按这些权重组合。</p>
+      <p>对照实验还发现，即使向量能被近乎精确地还原，预测的词概率也可能有明显偏差。因此我也让两种方法对同一段续写评分，直接比较它们与 GPT-2 的差距。<a href="https://github.com/ton198/lm-svd">查看 LM-SVD 代码</a></p>
+      <figure>
+        <a href="assets/lm-svd-spectrum.png"><img src="assets/lm-svd-spectrum.png" width="1800" height="675" loading="lazy" alt="GPT-2 打分矩阵的奇异值谱和累计能量曲线"></a>
+        <figcaption>在 WikiText-103 上取样得到的 GPT-2 打分矩阵。去掉第一主成分后，接下来的 100 个方向保留了剩余矩阵约 84% 的能量。</figcaption>
+      </figure>
+    </article>
+
+    <article class="entry" id="driving">
+      <h3>自动驾驶 · 把推理分摊到多个控制周期</h3>
+      <p class="meta">清华大学 · 何雷课题组 · 自动驾驶科研实习生 · 2026 年 11 月至今</p>
+      <p>接近有遮挡的路口时，车辆可能只看到一瞬间的横向来车。即使暂时看不清它的去向，车辆也要及时决定是否减速。我们在研究如何让视觉语言动作模型（VLA）<strong>一边持续推理，一边按固定频率输出动作</strong>。</p>
+      <p>我在 Qwen3-VL 上增加了动作预测和反馈模块。模型把推理分散到连续多帧，每帧用 10 个 token 更新判断，随即给出转向、油门、制动和倒挡请求。下一帧再结合新画面、车速和历史动作，继续分析刚才那辆车可能出现在哪里。</p>
+      <p>我搭建了自动标注、联合微调和离线评估流程，将 Bench2Drive 的 100 段模拟驾驶录像整理为 25,585 帧样本。回放时给模型相同的路况和历史操作，比较它读到参考判断和自行推理时的控制误差。实时响应是研究目标，离线回放还不能验证实际行驶中的延迟与安全性。</p>
+    </article>
+
+    <article class="entry" id="younger">
+      <h3>Younger · 为神经网络架构研究整理模型数据</h3>
+      <p class="meta">中国科学院 · 研究助理 · 2026 年 5 月至 9 月 · 导师 杨郑鑫</p>
+      <p>Younger 团队把不同来源的神经网络整理成可比较的计算图，让研究者分析模型由哪些运算组成、这些运算如何连接，以及模型在不同任务上的表现。我参与了从 Hugging Face 采集模型信息、转换格式和整理评测结果的工作。</p>
+      <p>批量处理时，单个网络请求卡住就可能拖住整批任务。我为请求设置了超时时间，遇到限流时自动等待重试，并保存采集进度，方便任务中断后接着跑。转换为 ONNX 时，程序会根据报错选择合适的算子版本，遇到文件缺失则跳过无效重试。我还修复了部分模型评测结果未能保存的问题。</p>
+      <p class="sources"><a href="https://github.com/Yangs-AI/Younger-Logics-IR">项目仓库</a><a href="https://github.com/Yangs-AI/Younger-Logics-IR/pull/8">我的代码贡献</a></p>
+    </article>
+
+    <article class="entry" id="context-compressr">
+      <h3>context-compressr · 用 128 个向量把上文传给小模型</h3>
+      <p class="meta">个人研究项目 · 上下文压缩与生成分布蒸馏</p>
+      <p>让小模型续写小说时，能否把大模型对故事的理解压缩成一组向量，交给小模型使用？我想验证，读这组向量能否让小模型比直接读完整上文时更接近大模型的预测。</p>
+      <p>一开始，我为每段文字单独优化一组向量，遇到新文本就要从头优化。后来我训练了一个<strong>可复用的编码器</strong>，读一次新上文就能生成 128 个向量。TinyLlama（1.1B）只接收这些向量来续写，Llama 2（7B）读取原文，提供每一步的预测作为学习目标。训练时，我分别用两个模型生成续写，再让它们读到相同的续写片段，比较各自对下一个词的预测。两个模型的权重保持不变，只更新编码器。</p>
+      <p>我从 PG-19 测试集的 100 本书中抽取了 200 段上文，分别让同一个小模型读原文和读向量。</p>
+      <ul>
+        <li><strong>小模型自己续写时</strong>，读向量的版本对下一个词的预测更接近大模型，但生成的段落更短，也更容易重复。</li>
+        <li><strong>沿着大模型的续写逐词预测时</strong>，直接读完整上文的小模型更接近大模型。</li>
+      </ul>
+      <p>我想进一步研究如何在压缩上文的同时，保留故事可能展开的多种方向。</p>
     </article>
   </section>
 
   <section>
     <h2>教育背景</h2>
-    <div class="row">
-      <strong>罗切斯特大学 University of Rochester</strong>
-      <span class="muted">预计 2028 年 5 月毕业</span>
-    </div>
-    <p>计算机科学（B.S.）+ 数学（B.A.）双学位，GPA 3.9/4.0</p>
-    <p class="muted">主修课程：机器学习理论、深度学习、算法设计与优化、高性能计算、编程语言设计、计算机组成等</p>
+    <div class="row"><strong>罗切斯特大学 University of Rochester</strong><span class="muted">预计 2028 年 5 月毕业</span></div>
+    <p>计算机科学（B.S.）与数学（B.A.）双学位，GPA 3.9/4.0</p>
+    <p class="muted">相关课程包括机器学习理论、深度学习、算法设计与优化、高性能计算和计算机组成。</p>
   </section>
-
   <section>
     <h2>专业技能</h2>
     <dl class="skills">
-      <dt>编程语言</dt>
-      <dd>Python、TypeScript/JavaScript、Java、C、SQL</dd>
-      <dt>机器学习</dt>
-      <dd>SFT、LoRA、SVD、PyTorch、Hugging Face Transformers、NumPy、Slurm GPU 集群</dd>
-      <dt>工程技术栈</dt>
-      <dd>Vue 3、Node.js、Docker、Playwright、Nginx、Git、Linux；Agent Skills（Claude Code / Codex / Oh My Pi）</dd>
+      <dt>AI 应用开发</dt><dd>Agent 工作流编排、可复用技能开发、自动化数据标注与质量校验</dd>
+      <dt>机器学习</dt><dd>PyTorch、Hugging Face Transformers、PEFT、SFT、LoRA、Agentic RL、生成分布蒸馏、Slurm</dd>
+      <dt>全栈开发</dt><dd>Vue 3、Vite、Node.js、Express、FastAPI、PostgreSQL、Playwright、Docker、Linux</dd>
+      <dt>编程语言</dt><dd>Python、TypeScript、JavaScript、SQL、Java、C</dd>
     </dl>
   </section>
-
   <section>
-    <h2>校内与荣誉</h2>
+    <h2>教学与荣誉</h2>
     <ul class="plain">
-      <li>
-        <div class="row"><strong>罗切斯特大学 Computer Science Undergrads 社团 Tutor</strong><span class="muted">2026 年 1 月至今</span></div>
-        组织社团开展 CS 科普，为 CS 系本科生提供课程辅导。
-      </li>
-      <li>
-        <div class="row"><strong>CS Workshop Leader</strong><span class="muted">2025 年 1 月至今</span></div>
-        每周主持 75 分钟 CS workshop，讲解习题、答疑并组织考前复习。
-      </li>
-      <li>
-        <div class="row"><strong>HiMCM 数学建模竞赛 Finalist</strong><span class="muted">2022 年 12 月</span></div>
-        美国高中生数学建模大赛二等奖，使用 LSTM 预测美国各州蜜蜂种群变化。
-      </li>
+      <li><strong>罗切斯特大学</strong>　为计算机科学专业的本科生提供课业辅导，每周主持 75 分钟的编程习题课。</li>
+      <li><strong>2022 年美国高中生数学建模竞赛（HiMCM）Finalist</strong>　与队友一起建模预测美国蜜蜂种群的数量变化。</li>
     </ul>
   </section>
-
-  <footer>最后更新：2026 年 10 月</footer>
-
+  <footer class="row"><span>更新于 2026 年 12 月</span><a href="#top">回到顶部 ↑</a></footer>
 </main>
 </body>
 </html>
